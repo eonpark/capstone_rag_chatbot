@@ -1,0 +1,12 @@
+# 멈추기 (uvicorn과 run.sh 루프 모두 종료)
+pkill -f 'uvicorn main:app'
+pkill -f '/home/ubuntu/rag-service/run.sh'
+
+# 다시 실행
+cd /home/ubuntu/rag-service
+nohup ./run.sh &
+
+ps aux | grep uvicorn
+
+
+tail -f app.log

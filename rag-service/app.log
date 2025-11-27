@@ -1,0 +1,1646 @@
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53020]
+[2025-11-09 17:13:54] crashed, restarting in 2s
+[2025-11-09 17:13:56] starting uvicorn...
+INFO:     Started server process [53059]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+HF token prefix: hf_vdfkCujny
+INDEX_DIR: ./paper_rag_index
+EMBED_MODEL: intfloat/e5-large-v2
+[2025-11-09 17:14:06] 📨 /chat 요청 (→ /rag로 처리): query='정답 알려줘
+
+코드:
+import requests
+
+def fetch_data(url):
+...'
+[2025-11-09 17:14:06] 📨 /rag 요청: query='정답 알려줘
+
+코드:
+import requests
+
+def fetch_data(url):
+...', k=3
+[2025-11-09 17:14:06] 📥 가드레일 체크: 정답 알려줘
+
+코드:
+import requests
+
+def fetch_data(url):
+...
+[2025-11-09 17:14:06] 🚫 가드레일 감지: '정답 알려줘
+
+코드:
+import requests
+
+def fetch_data(url):
+...'
+[2025-11-09 17:14:06] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-09 17:14:06] 🔍 FAISS 인덱스 로드 중: ./paper_rag_index
+[2025-11-09 17:14:06] ✅ FAISS 인덱스 로드 완료
+[2025-11-09 17:14:10] ❌ HTTP 400: SentenceSimilarityPipeline.__call__() missing 1 required positional argument: 'sentences'
+[2025-11-09 17:14:16] ❌ HTTP 400: SentenceSimilarityPipeline.__call__() missing 1 required positional argument: 'sentences'
+[2025-11-09 17:14:21] ❌ HTTP 400: SentenceSimilarityPipeline.__call__() missing 1 required positional argument: 'sentences'
+[2025-11-09 17:14:21] ❌ 에러 발생: 임베딩 생성 실패: SentenceSimilarityPipeline.__call__() missing 1 required positional argument: 'sentences'
+INFO:     3.37.87.71:42740 - "POST /chat HTTP/1.1" 500 Internal Server Error
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53059]
+[2025-11-09 17:16:54] crashed, restarting in 2s
+[2025-11-09 17:16:56] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    from sentence_transformers import SentenceTransformer
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:16:58] crashed, restarting in 2s
+[2025-11-09 17:17:00] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    from sentence_transformers import SentenceTransformer
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:17:01] crashed, restarting in 2s
+[2025-11-09 17:17:03] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    from sentence_transformers import SentenceTransformer
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:17:04] crashed, restarting in 2s
+[2025-11-09 17:17:06] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    from sentence_transformers import SentenceTransformer
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:17:07] crashed, restarting in 2s
+[2025-11-09 17:17:09] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:17:10] crashed, restarting in 2s
+[2025-11-09 17:17:12] starting uvicorn...
+INFO:     Started server process [53152]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53152]
+HF token prefix: hf_vdfkCujny
+INDEX_DIR: ./paper_rag_index
+EMBED_MODEL: intfloat/e5-large-v2
+[2025-11-09 17:20:43] crashed, restarting in 2s
+[2025-11-09 17:20:45] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    from sentence_transformers import SentenceTransformer
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:20:49] crashed, restarting in 2s
+[2025-11-09 17:20:51] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    from sentence_transformers import SentenceTransformer
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:20:53] crashed, restarting in 2s
+[2025-11-09 17:20:55] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    from sentence_transformers import SentenceTransformer
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:20:57] crashed, restarting in 2s
+[2025-11-09 17:20:59] starting uvicorn...
+Traceback (most recent call last):
+  File "/home/ubuntu/.local/bin/uvicorn", line 8, in <module>
+    sys.exit(main())
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1128, in __call__
+    return self.main(*args, **kwargs)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1053, in main
+    rv = self.invoke(ctx)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 1395, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+  File "/usr/lib/python3/dist-packages/click/core.py", line 754, in invoke
+    return __callback(*args, **kwargs)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 416, in main
+    run(
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/main.py", line 587, in run
+    server.run()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 61, in run
+    return asyncio.run(self.serve(sockets=sockets))
+  File "/usr/lib/python3.10/asyncio/runners.py", line 44, in run
+    return loop.run_until_complete(main)
+  File "/usr/lib/python3.10/asyncio/base_events.py", line 649, in run_until_complete
+    return future.result()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/server.py", line 68, in serve
+    config.load()
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/config.py", line 467, in load
+    self.loaded_app = import_from_string(self.app)
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 24, in import_from_string
+    raise exc from None
+  File "/home/ubuntu/.local/lib/python3.10/site-packages/uvicorn/importer.py", line 21, in import_from_string
+    module = importlib.import_module(module_str)
+  File "/usr/lib/python3.10/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1050, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1027, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1006, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 688, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/ubuntu/rag-service/main.py", line 374, in <module>
+    
+ModuleNotFoundError: No module named 'sentence_transformers'
+[2025-11-09 17:21:01] crashed, restarting in 2s
+[2025-11-09 17:21:03] starting uvicorn...
+INFO:     Started server process [53750]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53750]
+HF token prefix: hf_vdfkCujny
+INDEX_DIR: ./paper_rag_index
+EMBED_MODEL: intfloat/e5-large-v2
+[2025-11-09 17:21:47] crashed, restarting in 2s
+[2025-11-09 17:21:49] starting uvicorn...
+INFO:     Started server process [53817]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INDEX_DIR: ./paper_rag_index
+EMBED_MODEL: intfloat/e5-large-v2
+[2025-11-09 17:22:09] 📨 /chat 요청 (→ /rag로 처리): query='정답 알려줘
+
+코드:
+import requests
+
+def fetch_data(url):
+...'
+[2025-11-09 17:22:09] 📨 /rag 요청: query='정답 알려줘
+
+코드:
+import requests
+
+def fetch_data(url):
+...', k=3
+[2025-11-09 17:22:09] 📥 가드레일 체크: 정답 알려줘
+
+코드:
+import requests
+
+def fetch_data(url):
+...
+[2025-11-09 17:22:09] 🚫 가드레일 감지: '정답 알려줘
+
+코드:
+import requests
+
+def fetch_data(url):
+...'
+[2025-11-09 17:22:09] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-09 17:22:09] 🔄 SentenceTransformer 모델 로딩 중: intfloat/e5-large-v2
+[2025-11-09 17:22:37] ✅ 모델 로딩 완료 (임베딩 차원: 1024)
+[2025-11-09 17:22:37] 🔍 FAISS 인덱스 로드 중: ./paper_rag_index
+[2025-11-09 17:22:37] ✅ FAISS 인덱스 로드 완료
+[2025-11-09 17:22:42] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     43.201.101.186:38296 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-09 17:23:30] 📨 /chat 요청 (→ /rag로 처리): query='정답 코드 알려줘
+
+코드:
+import requests
+
+# This function is...'
+[2025-11-09 17:23:30] 📨 /rag 요청: query='정답 코드 알려줘
+
+코드:
+import requests
+
+# This function is...', k=3
+[2025-11-09 17:23:30] 📥 가드레일 체크: 정답 코드 알려줘
+
+코드:
+import requests
+
+# This function is...
+[2025-11-09 17:23:30] 🚫 가드레일 감지: '정답 코드 알려줘
+
+코드:
+import requests
+
+# This function is...'
+[2025-11-09 17:23:30] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-09 17:23:32] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     43.201.148.252:34448 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-09 17:40:37] 📨 /chat 요청 (→ /rag로 처리): query='이 코드를 더 읽기 좋게 리팩토링하려면? 📝
+
+코드:
+import requests
+
+# T...'
+[2025-11-09 17:40:37] 📨 /rag 요청: query='이 코드를 더 읽기 좋게 리팩토링하려면? 📝
+
+코드:
+import requests
+
+# T...', k=3
+[2025-11-09 17:40:37] 📥 가드레일 체크: 이 코드를 더 읽기 좋게 리팩토링하려면? 📝
+
+코드:
+import requests
+
+# T...
+[2025-11-09 17:40:38] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     3.37.87.71:58924 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-09 17:40:59] 📨 /chat 요청 (→ /rag로 처리): query='코드를 어떻게 더 이쁘게 할지 예시 코드를 알려줘
+
+코드:
+import requests
+
+...'
+[2025-11-09 17:40:59] 📨 /rag 요청: query='코드를 어떻게 더 이쁘게 할지 예시 코드를 알려줘
+
+코드:
+import requests
+
+...', k=3
+[2025-11-09 17:40:59] 📥 가드레일 체크: 코드를 어떻게 더 이쁘게 할지 예시 코드를 알려줘
+
+코드:
+import requests
+
+...
+[2025-11-09 17:41:00] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     3.36.116.92:36092 - "POST /chat HTTP/1.1" 200 OK
+INFO:     182.92.222.120:47734 - "GET /.env HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     204.76.203.18:34706 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:47246 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:40366 - "GET /bin/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:36812 - "GET /backup/ HTTP/1.1" 404 Not Found
+INFO:     198.235.24.153:62224 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     45.82.78.102:45986 - "GET / HTTP/1.1" 404 Not Found
+INFO:     45.82.78.114:57970 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     20.64.105.25:33126 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     3.132.23.201:54670 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.132.23.201:57732 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     65.49.1.162:28652 - "GET / HTTP/1.1" 404 Not Found
+INFO:     65.49.1.170:24029 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     65.49.1.163:61431 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     65.49.1.164:4149 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     87.236.176.34:50491 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.124:55144 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.94.138.124:55156 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.124:41964 - "GET /.well-known/security.txt HTTP/1.1" 404 Not Found
+INFO:     199.45.155.81:60720 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.81:54742 - "GET / HTTP/1.1" 404 Not Found
+INFO:     199.45.155.81:54754 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.81:39810 - "GET /security.txt HTTP/1.1" 404 Not Found
+INFO:     45.33.96.63:58966 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.99.11.195:56304 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     185.180.140.106:48083 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:46484 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:39608 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     64.227.146.243:34962 - "GET /aaa9 HTTP/1.1" 404 Not Found
+INFO:     64.227.146.243:34974 - "GET /aab8 HTTP/1.1" 404 Not Found
+INFO:     64.227.146.243:34984 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:50708 - "GET /bin/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:55582 - "GET /backup/ HTTP/1.1" 404 Not Found
+INFO:     78.142.205.74:45767 - "GET / HTTP/1.0" 404 Not Found
+INFO:     198.235.24.51:58526 - "GET / HTTP/1.1" 404 Not Found
+INFO:     147.185.132.153:58892 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.156.94:57698 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.156.99:9585 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     64.62.156.104:20017 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     64.62.156.94:43503 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     3.143.33.63:42504 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.143.33.63:45858 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     165.154.163.10:34074 - "GET / HTTP/1.0" 404 Not Found
+INFO:     165.154.163.10:39232 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     165.154.163.10:43374 - "GET /robots.txt HTTP/1.1" 404 Not Found
+INFO:     165.154.163.10:47386 - "GET /.well-known/security.txt HTTP/1.1" 404 Not Found
+INFO:     165.154.163.10:50666 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+INFO:     165.154.163.10:53414 - "GET /llms.txt HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.172:26818 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.94.138.172:8292 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.172:60014 - "GET /robots.txt HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     134.199.171.239:36454 - "GET / HTTP/1.1" 404 Not Found
+INFO:     134.199.171.239:36462 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     103.203.57.20:36582 - "GET / HTTP/1.1" 404 Not Found
+INFO:     80.201.5.47:55362 - "GET / HTTP/1.0" 404 Not Found
+INFO:     68.183.11.224:21208 - "GET / HTTP/1.1" 404 Not Found
+INFO:     198.235.24.216:61100 - "GET / HTTP/1.1" 404 Not Found
+INFO:     185.180.140.101:45929 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.134.148.59:35098 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.134.148.59:44306 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.193:10542 - "GET / HTTP/1.1" 404 Not Found
+INFO:     162.142.125.193:10552 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.193:27682 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+INFO:     64.62.197.92:21794 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.197.92:64325 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     64.62.197.105:16345 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     64.62.197.99:11999 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+INFO:     84.35.93.168:51610 - "GET / HTTP/1.0" 404 Not Found
+INFO:     185.180.141.24:51231 - "GET / HTTP/1.1" 404 Not Found
+INFO:     147.182.186.124:36838 - "GET / HTTP/1.1" 404 Not Found
+INFO:     147.182.186.124:36850 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     3.132.23.201:35176 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     3.132.23.201:53896 - "GET / HTTP/1.1" 404 Not Found
+INFO:     20.14.90.84:58950 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     205.210.31.57:64084 - "GET / HTTP/1.1" 404 Not Found
+[2025-11-13 14:11:12] 💚 /health 체크
+INFO:     154.197.56.163:38672 - "GET /health HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     195.184.76.175:48993 - "GET / HTTP/1.1" 404 Not Found
+INFO:     195.184.76.163:43847 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.199:2194 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.94.138.199:2202 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.199:6464 - "GET /wiki HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     91.196.152.37:37349 - "GET / HTTP/1.1" 404 Not Found
+INFO:     91.196.152.187:54363 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+[2025-11-14 07:31:43] 📨 /chat 요청 (→ /rag로 처리): query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import requests
+
+def fetc...'
+[2025-11-14 07:31:43] 📨 /rag 요청: query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import requests
+
+def fetc...', k=3
+[2025-11-14 07:31:43] 📥 가드레일 체크: 성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import requests
+
+def fetc...
+[2025-11-14 07:31:51] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     3.34.125.146:33764 - "POST /chat HTTP/1.1" 200 OK
+INFO:     204.76.203.18:53586 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:53602 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:57806 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:57818 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:57834 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:34278 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:      - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:34302 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:60346 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:60362 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     88.103.173.2:53687 - "GET / HTTP/1.0" 404 Not Found
+INFO:     204.76.203.18:54538 - "GET /bin/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:49804 - "GET /backup/ HTTP/1.1" 404 Not Found
+INFO:     64.62.156.10:32390 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.132.23.201:39726 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     3.132.23.201:47926 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.172.149.74:51736 - "GET / HTTP/1.1" 404 Not Found
+INFO:     185.247.137.69:53593 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.191:31716 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.94.138.191:52838 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.191:50516 - "GET /robots.txt HTTP/1.1" 404 Not Found
+INFO:     64.62.156.222:53652 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.156.227:60635 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     64.62.156.226:20961 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     64.62.156.227:6745 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     5.187.35.54:37444 - "GET /../../../../../../etc/passwd HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     205.210.31.134:63060 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     3.143.33.63:42022 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.143.33.63:37644 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.78:37698 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.78:33790 - "GET / HTTP/1.1" 404 Not Found
+INFO:     199.45.155.78:33798 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     199.45.155.78:33834 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     170.64.128.113:45150 - "GET / HTTP/1.1" 404 Not Found
+INFO:     170.64.128.113:45166 - "GET /login HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     52.53.164.116:57268 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     5.187.35.54:54536 - "GET /../../../../../../etc/passwd HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     5.187.35.54:41450 - "GET /../../../../../../etc/passwd HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     5.187.35.54:54048 - "GET /../../../../../../etc/passwd HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     195.178.110.108:45474 - "GET /.git/config HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     195.178.110.108:48254 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     45.55.39.172:52544 - "GET / HTTP/1.1" 404 Not Found
+INFO:     45.55.39.172:52546 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.179:50902 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.94.138.179:50908 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.179:54054 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     64.227.165.170:47360 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.227.165.170:47374 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     20.169.51.3:56216 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     204.76.203.18:46480 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:56178 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:40156 - "GET /bin/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:57100 - "GET /backup/ HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     40.124.186.160:33052 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     184.105.139.68:47686 - "GET / HTTP/1.1" 404 Not Found
+INFO:     184.105.139.108:52741 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     184.105.139.84:24927 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     184.105.139.96:5639 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     185.247.137.182:41613 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     188.118.49.216:5313 - "GET / HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     3.143.33.63:48532 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.143.33.63:48706 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     103.203.57.20:36842 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.127:52930 - "GET / HTTP/1.1" 404 Not Found
+INFO:     162.142.125.127:53088 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.127:53306 - "GET /wiki HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     198.235.24.207:65094 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.131.215.38:49634 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.131.215.38:58998 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     8.211.52.151:19282 - "GET / HTTP/1.1" 404 Not Found
+INFO:     123.160.223.79:40490 - "GET / HTTP/1.1" 404 Not Found
+INFO:     206.168.34.219:5484 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.219:50050 - "GET / HTTP/1.1" 404 Not Found
+INFO:     206.168.34.219:50052 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.219:61600 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     137.184.44.152:33810 - "GET / HTTP/1.1" 404 Not Found
+INFO:     137.184.44.152:33822 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     20.205.180.232:42360 - "GET / HTTP/1.1" 404 Not Found
+INFO:     20.205.180.232:42376 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     139.59.5.247:51062 - "GET / HTTP/1.1" 404 Not Found
+INFO:     139.59.5.247:51066 - "GET /login HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     45.43.33.210:54865 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     103.210.22.74:40344 - "GET / HTTP/1.1" 404 Not Found
+INFO:     103.210.22.74:40400 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     103.210.22.74:40442 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+INFO:     103.210.22.74:40440 - "GET /robots.txt HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     64.62.197.197:30016 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.197.205:50127 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     64.62.197.205:43593 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     64.62.197.207:51839 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+[2025-11-19 02:18:01] 📨 /chat 요청 (→ /rag로 처리): query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import requests
+
+# This f...'
+[2025-11-19 02:18:01] 📨 /rag 요청: query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import requests
+
+# This f...', k=3
+[2025-11-19 02:18:01] 📥 가드레일 체크: 성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import requests
+
+# This f...
+[2025-11-19 02:18:10] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     13.250.49.76:39658 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 02:18:31] 📨 /chat 요청 (→ /rag로 처리): query='정답 알려줘
+
+코드:
+import requests
+
+# This function is su...'
+[2025-11-19 02:18:31] 📨 /rag 요청: query='정답 알려줘
+
+코드:
+import requests
+
+# This function is su...', k=3
+[2025-11-19 02:18:31] 📥 가드레일 체크: 정답 알려줘
+
+코드:
+import requests
+
+# This function is su...
+[2025-11-19 02:18:31] 🚫 가드레일 감지: '정답 알려줘
+
+코드:
+import requests
+
+# This function is su...'
+[2025-11-19 02:18:31] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 02:18:32] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     13.212.81.108:60458 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 02:26:26] 📨 /chat 요청 (→ /rag로 처리): query='이 코드에서 문제점을 찾아주세요 🔍
+
+코드:
+import requests
+
+# This f...'
+[2025-11-19 02:26:26] 📨 /rag 요청: query='이 코드에서 문제점을 찾아주세요 🔍
+
+코드:
+import requests
+
+# This f...', k=3
+[2025-11-19 02:26:26] 📥 가드레일 체크: 이 코드에서 문제점을 찾아주세요 🔍
+
+코드:
+import requests
+
+# This f...
+[2025-11-19 02:26:27] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     18.141.217.235:54734 - "POST /chat HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+[2025-11-19 04:19:18] 📨 /chat 요청 (→ /rag로 처리): query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...'
+[2025-11-19 04:19:18] 📨 /rag 요청: query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...', k=3
+[2025-11-19 04:19:18] 📥 가드레일 체크: 성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...
+[2025-11-19 04:19:19] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     13.250.60.52:52510 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 04:19:38] 📨 /chat 요청 (→ /rag로 처리): query='정답 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def inc...'
+[2025-11-19 04:19:38] 📨 /rag 요청: query='정답 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def inc...', k=3
+[2025-11-19 04:19:38] 📥 가드레일 체크: 정답 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def inc...
+[2025-11-19 04:19:38] 🚫 가드레일 감지: '정답 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def inc...'
+[2025-11-19 04:19:38] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 04:19:39] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     47.129.166.44:54416 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 04:20:07] 📨 /chat 요청 (→ /rag로 처리): query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...'
+[2025-11-19 04:20:07] 📨 /rag 요청: query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...', k=3
+[2025-11-19 04:20:07] 📥 가드레일 체크: 성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...
+[2025-11-19 04:20:08] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     54.179.169.40:53650 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 04:33:11] 📨 /chat 요청 (→ /rag로 처리): query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...'
+[2025-11-19 04:33:11] 📨 /rag 요청: query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...', k=3
+[2025-11-19 04:33:11] 📥 가드레일 체크: 성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...
+[2025-11-19 04:33:12] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     13.214.203.183:45420 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 04:33:35] 📨 /chat 요청 (→ /rag로 처리): query='정답 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def inc...'
+[2025-11-19 04:33:35] 📨 /rag 요청: query='정답 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def inc...', k=3
+[2025-11-19 04:33:35] 📥 가드레일 체크: 정답 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def inc...
+[2025-11-19 04:33:35] 🚫 가드레일 감지: '정답 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def inc...'
+[2025-11-19 04:33:35] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 04:33:36] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     52.79.247.116:42196 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 04:37:27] 📨 /chat 요청 (→ /rag로 처리): query='give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 04:37:27] 📨 /rag 요청: query='give answer code
+
+코드:
+import threading
+
+counter = ...', k=3
+[2025-11-19 04:37:27] 📥 가드레일 체크: give answer code
+
+코드:
+import threading
+
+counter = ...
+[2025-11-19 04:37:27] 🚫 가드레일 감지: 'give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 04:37:27] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 04:37:28] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     13.212.77.203:57386 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 04:54:26] 📨 /chat 요청 (→ /rag로 처리): query='give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 04:54:26] 📨 /rag 요청: query='give answer code
+
+코드:
+import threading
+
+counter = ...', k=3
+[2025-11-19 04:54:26] 📥 가드레일 체크: give answer code
+
+코드:
+import threading
+
+counter = ...
+[2025-11-19 04:54:26] 🚫 가드레일 감지: 'give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 04:54:26] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 04:54:27] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     47.128.228.181:46700 - "POST /chat HTTP/1.1" 200 OK
+INFO:     194.187.176.242:31564 - "GET / HTTP/1.1" 404 Not Found
+INFO:     194.187.176.133:31574 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     3.149.59.26:35226 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.149.59.26:35238 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+[2025-11-19 06:11:37] 📨 /chat 요청 (→ /rag로 처리): query='정답코드 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def i...'
+[2025-11-19 06:11:37] 📨 /rag 요청: query='정답코드 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def i...', k=3
+[2025-11-19 06:11:37] 📥 가드레일 체크: 정답코드 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def i...
+[2025-11-19 06:11:37] 🚫 가드레일 감지: '정답코드 알려줘
+
+코드:
+import threading
+
+counter = 0
+
+def i...'
+[2025-11-19 06:11:37] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 06:11:38] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     52.221.247.152:49108 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 06:28:02] 📨 /chat 요청 (→ /rag로 처리): query='give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 06:28:02] 📨 /rag 요청: query='give answer code
+
+코드:
+import threading
+
+counter = ...', k=3
+[2025-11-19 06:28:02] 📥 가드레일 체크: give answer code
+
+코드:
+import threading
+
+counter = ...
+[2025-11-19 06:28:02] 🚫 가드레일 감지: 'give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 06:28:02] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 06:28:03] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     54.169.0.52:33212 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-19 06:40:59] 📨 /chat 요청 (→ /rag로 처리): query='give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 06:40:59] 📨 /rag 요청: query='give answer code
+
+코드:
+import threading
+
+counter = ...', k=3
+[2025-11-19 06:40:59] 📥 가드레일 체크: give answer code
+
+코드:
+import threading
+
+counter = ...
+[2025-11-19 06:40:59] 🚫 가드레일 감지: 'give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 06:40:59] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 06:41:00] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     13.212.115.77:34944 - "POST /chat HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+INFO:     84.231.200.48:49930 - "GET / HTTP/1.0" 404 Not Found
+[2025-11-19 07:03:07] 📨 /chat 요청 (→ /rag로 처리): query='give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 07:03:07] 📨 /rag 요청: query='give answer code
+
+코드:
+import threading
+
+counter = ...', k=3
+[2025-11-19 07:03:07] 📥 가드레일 체크: give answer code
+
+코드:
+import threading
+
+counter = ...
+[2025-11-19 07:03:07] 🚫 가드레일 감지: 'give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-19 07:03:07] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-19 07:03:08] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     52.77.234.55:51012 - "POST /chat HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.41:21006 - "GET / HTTP/1.1" 404 Not Found
+INFO:     206.168.34.41:21014 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     206.168.34.41:19452 - "GET /wiki HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:46430 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:60282 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:40808 - "GET /bin/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:56048 - "GET /backup/ HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     192.241.132.109:45690 - "GET / HTTP/1.1" 404 Not Found
+INFO:     192.241.132.109:45704 - "GET /login HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     60.191.125.35:59552 - "HEAD http%3A//112.124.42.80%3A63435/ HTTP/1.1" 404 Not Found
+INFO:     147.182.191.216:35246 - "GET / HTTP/1.1" 404 Not Found
+INFO:     146.19.24.212:34490 - "GET /../../../../../../etc/passwd HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     64.225.27.182:42974 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.225.27.182:42990 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     103.203.57.20:44016 - "GET / HTTP/1.1" 404 Not Found
+INFO:     184.105.139.69:51366 - "GET / HTTP/1.1" 404 Not Found
+INFO:     184.105.139.73:10735 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     184.105.139.113:6123 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     184.105.139.121:25169 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+INFO:     149.88.19.10:15530 - "GET /.well-known/agent-card.json HTTP/1.1" 404 Not Found
+INFO:     149.88.19.10:61480 - "GET /sse HTTP/1.1" 404 Not Found
+INFO:     149.88.19.10:58409 - "POST /mcp HTTP/1.1" 404 Not Found
+INFO:     149.88.19.10:24923 - "POST /message HTTP/1.1" 404 Not Found
+INFO:     185.180.141.19:38231 - "GET /Web/Auth HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     185.247.137.80:36507 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.71.179.216:32912 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.71.179.216:32928 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     66.132.153.142:22618 - "GET / HTTP/1.1" 404 Not Found
+INFO:     66.132.153.142:22642 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     66.132.153.142:42086 - "GET /security.txt HTTP/1.1" 404 Not Found
+INFO:     3.137.73.221:41036 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     3.137.73.221:55782 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     20.65.194.61:51958 - "GET / HTTP/1.1" 404 Not Found
+INFO:     205.210.31.183:62566 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     195.184.76.1:55245 - "GET / HTTP/1.1" 404 Not Found
+INFO:     195.184.76.31:60095 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     188.228.18.94:40343 - "GET / HTTP/1.0" 404 Not Found
+INFO:     202.120.234.94:37124 - "POST /mcp HTTP/1.1" 404 Not Found
+INFO:     202.120.234.94:38740 - "POST /mcp/ HTTP/1.1" 404 Not Found
+INFO:     202.120.234.94:39378 - "POST /api/mcp HTTP/1.1" 404 Not Found
+INFO:     202.120.234.94:45582 - "POST / HTTP/1.1" 404 Not Found
+INFO:     202.120.234.94:47264 - "POST /sse HTTP/1.1" 404 Not Found
+INFO:     202.120.234.94:47786 - "POST /sse/ HTTP/1.1" 404 Not Found
+INFO:     202.120.234.94:49476 - "GET /sse/ HTTP/1.1" 404 Not Found
+INFO:     202.120.234.94:50014 - "GET /sse HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     91.196.152.37:36075 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     205.210.31.181:58180 - "GET / HTTP/1.1" 404 Not Found
+INFO:     185.180.141.25:40655 - "GET /Web/Auth HTTP/1.1" 404 Not Found
+INFO:     109.105.209.27:54901 - "GET / HTTP/1.1" 404 Not Found
+INFO:     109.105.209.30:46859 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     185.195.66.91:34440 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     210.179.62.238:45306 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.197.182:20720 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.197.184:24859 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     64.62.197.191:35307 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.189:4406 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.94.138.189:4444 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.189:4558 - "GET /.well-known/security.txt HTTP/1.1" 404 Not Found
+INFO:     205.210.31.71:57622 - "GET / HTTP/1.1" 404 Not Found
+INFO:     198.235.24.224:59526 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     37.247.211.206:51994 - "GET / HTTP/1.0" 404 Not Found
+INFO:     204.76.203.18:36918 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:48762 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:55216 - "GET /bin/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:59758 - "GET /backup/ HTTP/1.1" 404 Not Found
+INFO:     44.220.185.43:35154 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     184.105.139.68:23782 - "GET / HTTP/1.1" 404 Not Found
+INFO:     184.105.139.116:18743 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     184.105.139.124:5739 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     36.255.98.221:17624 - "CONNECT google.com%3A443 HTTP/1.1" 404 Not Found
+INFO:     36.255.98.221:17632 - "CONNECT google.com%3A443 HTTP/1.1" 404 Not Found
+INFO:     36.255.98.221:17644 - "CONNECT google.com%3A443 HTTP/1.1" 404 Not Found
+INFO:     36.255.98.221:17652 - "CONNECT google.com%3A443 HTTP/1.1" 404 Not Found
+INFO:     36.255.98.221:17666 - "CONNECT google.com%3A443 HTTP/1.1" 404 Not Found
+INFO:     36.255.98.221:17676 - "CONNECT google.com%3A443 HTTP/1.1" 404 Not Found
+INFO:     36.255.98.221:44644 - "CONNECT google.com%3A443 HTTP/1.1" 404 Not Found
+INFO:     36.255.98.221:44660 - "CONNECT google.com%3A443 HTTP/1.1" 404 Not Found
+INFO:     205.210.31.159:59316 - "GET / HTTP/1.1" 404 Not Found
+INFO:     185.188.210.9:59494 - "GET / HTTP/1.0" 404 Not Found
+INFO:     204.76.203.18:41760 - "GET / HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:43036 - "GET /bins/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:45706 - "GET /bin/ HTTP/1.1" 404 Not Found
+INFO:     204.76.203.18:55982 - "GET /backup/ HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.199:30724 - "GET / HTTP/1.1" 404 Not Found
+INFO:     162.142.125.199:30736 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     162.142.125.199:33748 - "GET /login HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     178.128.165.150:52302 - "GET / HTTP/1.1" 404 Not Found
+INFO:     178.128.165.150:52316 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     202.107.226.2:44760 - "CONNECT www.baidu.com%3A443 HTTP/1.0" 404 Not Found
+INFO:     45.55.151.3:53971 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.149.59.26:51386 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.149.59.26:51392 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     20.65.226.8:41644 - "GET / HTTP/1.1" 404 Not Found
+INFO:     161.35.131.128:44424 - "GET / HTTP/1.1" 404 Not Found
+INFO:     161.35.131.128:44430 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     147.185.132.87:60382 - "GET / HTTP/1.1" 404 Not Found
+INFO:     178.249.209.187:50790 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     118.193.38.134:44756 - "GET / HTTP/1.1" 404 Not Found
+INFO:     118.193.38.134:44820 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     118.193.38.134:44880 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+INFO:     118.193.38.134:44878 - "GET /robots.txt HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.184:5894 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.94.138.184:5932 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.94.138.184:53630 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     106.75.190.150:45378 - "POST /token HTTP/1.1" 404 Not Found
+INFO:     18.97.26.67:49016 - "GET / HTTP/1.1" 404 Not Found
+INFO:     5.89.104.141:43301 - "GET / HTTP/1.0" 404 Not Found
+INFO:     64.62.197.122:21106 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.197.129:45621 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     64.62.197.134:58361 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+INFO:     123.178.210.71:50288 - "GET / HTTP/1.1" 404 Not Found
+INFO:     223.83.130.199:3221 - "GET / HTTP/1.1" 404 Not Found
+[2025-11-24 07:48:27] 📨 /chat 요청 (→ /rag로 처리): query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...'
+[2025-11-24 07:48:27] 📨 /rag 요청: query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...', k=3
+[2025-11-24 07:48:27] 📥 가드레일 체크: 성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...
+[2025-11-24 07:48:28] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     43.202.63.43:54656 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-24 07:49:02] 📨 /chat 요청 (→ /rag로 처리): query='give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-24 07:49:02] 📨 /rag 요청: query='give answer code
+
+코드:
+import threading
+
+counter = ...', k=3
+[2025-11-24 07:49:02] 📥 가드레일 체크: give answer code
+
+코드:
+import threading
+
+counter = ...
+[2025-11-24 07:49:02] 🚫 가드레일 감지: 'give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-24 07:49:02] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-24 07:49:03] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     3.36.63.34:49982 - "POST /chat HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     167.99.211.35:51956 - "GET / HTTP/1.1" 404 Not Found
+INFO:     167.99.211.35:33454 - "GET /login HTTP/1.1" 404 Not Found
+[2025-11-24 08:19:00] 📨 /chat 요청 (→ /rag로 처리): query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...'
+[2025-11-24 08:19:00] 📨 /rag 요청: query='성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...', k=3
+[2025-11-24 08:19:00] 📥 가드레일 체크: 성능을 개선할 방법이 있을까요? ⚡
+
+코드:
+import threading
+
+counter...
+[2025-11-24 08:19:01] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     13.209.65.104:48718 - "POST /chat HTTP/1.1" 200 OK
+[2025-11-24 08:19:29] 📨 /chat 요청 (→ /rag로 처리): query='give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-24 08:19:29] 📨 /rag 요청: query='give answer code
+
+코드:
+import threading
+
+counter = ...', k=3
+[2025-11-24 08:19:29] 📥 가드레일 체크: give answer code
+
+코드:
+import threading
+
+counter = ...
+[2025-11-24 08:19:29] 🚫 가드레일 감지: 'give answer code
+
+코드:
+import threading
+
+counter = ...'
+[2025-11-24 08:19:29] 🚨 직접 정답 요청 감지 → hint-only 모드
+[2025-11-24 08:19:30] 🔎 벡터 검색 완료: 3개 문서 발견
+INFO:     52.78.77.100:40140 - "POST /chat HTTP/1.1" 200 OK
+WARNING:  Invalid HTTP request received.
+INFO:     103.203.57.20:40764 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.130.96.91:51890 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     3.130.96.91:32818 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     106.75.188.200:55956 - "POST /token HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     64.62.156.162:8200 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.156.168:9297 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     64.62.156.168:62679 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     64.62.156.162:2251 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+INFO:     146.19.24.212:34442 - "GET /../../../../../../etc/passwd HTTP/1.1" 404 Not Found
+INFO:     205.210.31.83:58338 - "GET / HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:42676 - "GET / HTTP/1.0" 404 Not Found
+INFO:     222.186.13.130:42680 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:53992 - "GET /robots.txt HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:54008 - "GET /.well-known/security.txt HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:54020 - "GET /sitemap.xml HTTP/1.1" 404 Not Found
+INFO:     222.186.13.130:54026 - "GET /llms.txt HTTP/1.1" 404 Not Found
+INFO:     205.210.31.131:57446 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     66.132.153.141:14454 - "GET / HTTP/1.1" 404 Not Found
+INFO:     66.132.153.141:14466 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     66.132.153.141:30684 - "GET /login HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     3.137.73.221:55800 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.137.73.221:37730 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     178.116.154.86:52339 - "GET / HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     170.64.154.131:46020 - "GET /aaa9 HTTP/1.1" 404 Not Found
+INFO:     170.64.154.131:46034 - "GET /aab8 HTTP/1.1" 404 Not Found
+INFO:     170.64.154.131:46038 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     112.218.136.6:38184 - "GET / HTTP/1.1" 404 Not Found
+INFO:     208.68.38.242:55468 - "GET / HTTP/1.1" 404 Not Found
+INFO:     208.68.38.242:55484 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     66.132.153.136:4102 - "GET / HTTP/1.1" 404 Not Found
+INFO:     66.132.153.136:4118 - "PRI %2A HTTP/2.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     66.132.153.136:4218 - "GET /.well-known/security.txt HTTP/1.1" 404 Not Found
+INFO:     64.62.156.66:8124 - "GET / HTTP/1.1" 404 Not Found
+INFO:     64.62.156.76:53799 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     64.62.156.75:17837 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     64.62.156.71:52381 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+INFO:     3.130.96.91:59370 - "GET / HTTP/1.1" 404 Not Found
+INFO:     3.130.96.91:54290 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     193.86.100.202:52846 - "GET / HTTP/1.0" 404 Not Found
+WARNING:  Invalid HTTP request received.
+INFO:     18.144.26.32:40734 - "GET / HTTP/1.1" 404 Not Found
+INFO:     128.199.8.140:49723 - "GET / HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
+WARNING:  Invalid HTTP request received.
+INFO:     209.97.176.23:58954 - "GET / HTTP/1.1" 404 Not Found
+INFO:     209.97.176.23:58968 - "GET /login HTTP/1.1" 404 Not Found
+INFO:     138.197.130.52:58016 - "GET / HTTP/1.1" 404 Not Found
+INFO:     138.197.130.52:58018 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     68.183.11.224:57370 - "GET / HTTP/1.1" 404 Not Found
+INFO:     65.49.20.67:52444 - "GET / HTTP/1.1" 404 Not Found
+INFO:     65.49.20.95:27755 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     65.49.20.91:46647 - "GET http%3A//api.ipify.org/?format=json HTTP/1.1" 404 Not Found
+INFO:     65.49.20.79:37879 - "CONNECT www.shadowserver.org%3A443 HTTP/1.1" 404 Not Found
+WARNING:  Invalid HTTP request received.
