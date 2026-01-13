@@ -124,7 +124,7 @@ def guardrail_mode(user_msg: str) -> str:
     - direct-answer 패턴이면 'hint-only' (가드레일 안내 + 더 엄격한 프롬프트)
     - 그 외는 'normal' (일반 힌트 프롬프트)
     """
-    log(f"📥 가드레일 체크: {user_msg[:50]}...")
+    log(f"가드레일 체크: {user_msg[:50]}...")
     if is_direct_answer_request(user_msg):
         log("직접 정답 요청 감지 → hint-only 모드")
         return "hint-only"
@@ -223,7 +223,7 @@ def load_faiss_index():
     
     # LocalSentenceTransformerEmbeddings 사용
     emb = LocalSentenceTransformerEmbeddings(model_name=EMBED_MODEL)
-    log(f"🔍 FAISS 인덱스 로드 중: {INDEX_DIR}")
+    log(f"FAISS 인덱스 로드 중: {INDEX_DIR}")
     vectorstore = FAISS.load_local(
         INDEX_DIR,
         embeddings=emb,
